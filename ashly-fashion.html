@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHLY FASHION | Elegancia en cada detalle</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #5d5f5b;
+    --primary-light: #e3e3de;
+    --accent: #735c00;
+    --surface: #f9f9f9;
+    --surface-low: #f3f3f4;
+    --outline: #c5c7c1;
+    --text: #1a1c1c;
+    --text-muted: #757873;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  #top-nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 80px;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(12px);
+  }
+  #top-nav.scrolled {
+    background: rgba(249,249,249,0.96);
+    padding: 14px 80px;
+    box-shadow: 0 2px 30px rgba(0,0,0,0.05);
+  }
+  .nav-logo { height: 36px; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-link {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; font-weight: 500;
+    color: var(--text-muted); text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .nav-actions { display: flex; gap: 20px; align-items: center; }
+  .cart-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 22px; color: var(--primary);
+    position: relative;
+  }
+  .cart-count {
+    position: absolute; top: -6px; right: -8px;
+    width: 16px; height: 16px;
+    background: var(--accent); color: white;
+    border-radius: 50%; font-size: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    display: none;
+  }
+  .cart-count.show { display: flex; }
+
+  /* HERO */
+  .hero {
+    height: 100vh; display: flex; align-items: center;
+    justify-content: center; overflow: hidden; position: relative;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.1);
+    filter: brightness(0.92) contrast(1.02);
+    transition: transform 0.1s linear;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, rgba(249,249,249,0.3)); }
+  .hero-content { position: relative; z-index: 2; text-align: center; padding: 24px; }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif; font-size: 11px;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--primary); margin-bottom: 24px; display: block;
+  }
+  .hero-title {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(40px, 7vw, 80px);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--text); margin-bottom: 16px;
+  }
+  .hero-sub {
+    font-family: 'EB Garamond', serif;
+    font-style: italic; font-size: 20px;
+    color: var(--text-muted); margin-bottom: 48px;
+  }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--primary);
+    padding: 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--primary); background: transparent;
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+  .btn-outline:hover { background: var(--primary-light); }
+  .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0.4; }
+  .hero-line { width: 1px; height: 48px; background: var(--primary); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: all 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  /* SECTIONS */
+  .section { padding: 120px 80px; }
+  .section-sm { padding: 80px 80px; }
+  .section-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-muted); display: block; margin-bottom: 24px;
+  }
+  .section-title {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    color: var(--primary); line-height: 1.15;
+  }
+
+  /* PHILOSOPHY */
+  .philosophy { background: white; }
+  .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+  .philosophy-text { font-size: 18px; line-height: 1.7; color: var(--text-muted); font-family: 'EB Garamond', serif; }
+
+  /* COLLECTIONS */
+  .collections-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+  .link-underline {
+    font-family: 'DM Sans', sans-serif; font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--primary); text-decoration: none;
+    border-bottom: 1px solid var(--primary); padding-bottom: 3px;
+    cursor: pointer;
+  }
+
+  /* PRODUCT GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px;
+  }
+  .product-card { cursor: pointer; }
+  .product-img-wrap {
+    overflow: hidden; background: var(--surface-low);
+    aspect-ratio: 4/5; position: relative; margin-bottom: 20px;
+  }
+  .product-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+  .product-badge {
+    position: absolute; top: 16px; left: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 5px 12px;
+    background: white; color: var(--primary);
+  }
+  .product-info { display: flex; flex-direction: column; gap: 6px; }
+  .product-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px; color: var(--primary);
+  }
+  .product-cat {
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .product-price {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px; color: var(--primary);
+  }
+  .add-btn {
+    background: none; border: 1px solid var(--outline);
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--primary);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .add-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* LOAD MORE */
+  .load-more-wrap { text-align: center; margin-top: 64px; }
+
+  /* EDITORIAL CTA */
+  .cta-section { background: #f0ede8; }
+  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; }
+  .cta-img { width: 100%; height: 600px; object-fit: cover; }
+  .cta-content {}
+  .cta-title { font-family: 'EB Garamond', serif; font-size: clamp(28px, 3vw, 44px); color: var(--primary); margin-bottom: 24px; }
+  .cta-text { font-size: 17px; line-height: 1.7; color: var(--text-muted); margin-bottom: 40px; }
+  .newsletter-form { display: flex; flex-direction: column; gap: 24px; max-width: 340px; }
+  .newsletter-input {
+    border: none; border-bottom: 1px solid var(--outline);
+    background: transparent; padding: 14px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--primary); outline: none;
+    width: 100%;
+  }
+  .newsletter-input::placeholder { color: var(--text-muted); opacity: 0.5; }
+  .newsletter-success { display: none; color: var(--primary); font-size: 13px; letter-spacing: 0.1em; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--outline);
+    padding: 80px 80px 40px;
+  }
+  .footer-top { display: flex; justify-content: space-between; margin-bottom: 64px; gap: 40px; }
+  .footer-brand {}
+  .footer-brand-name { font-family: 'EB Garamond', serif; font-size: 28px; color: var(--primary); margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 16px; }
+  .social-link {
+    width: 36px; height: 36px; border: 1px solid var(--outline);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary); text-decoration: none; font-size: 16px;
+    transition: all 0.3s;
+  }
+  .social-link:hover { background: var(--primary); color: white; }
+  .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .footer-col-title {
+    font-family: 'DM Sans', sans-serif; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--primary); font-weight: 600; margin-bottom: 20px;
+  }
+  .footer-link {
+    display: block; margin-bottom: 12px;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-link:hover { color: var(--primary); }
+  .footer-bottom {
+    border-top: 1px solid var(--outline);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* WHATSAPP */
+  .whatsapp-btn {
+    position: fixed; bottom: 32px; right: 32px; z-index: 200;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25d366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: pulse-wa 2.5s infinite;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); animation: none; }
+  .whatsapp-btn svg { width: 32px; height: 32px; fill: white; }
+  @keyframes pulse-wa {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 28px rgba(37,211,102,0.65), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+  .wa-tooltip {
+    position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+    background: white; color: var(--primary);
+    padding: 8px 16px; border-radius: 4px;
+    font-size: 12px; letter-spacing: 0.05em;
+    white-space: nowrap;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .whatsapp-btn:hover .wa-tooltip { opacity: 1; }
+
+  /* CART SIDEBAR */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    z-index: 300; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: -420px; height: 100%;
+    width: 420px; background: white; z-index: 301;
+    padding: 48px 40px;
+    display: flex; flex-direction: column;
+    transition: right 0.4s cubic-bezier(0.22,1,0.36,1);
+    box-shadow: -4px 0 40px rgba(0,0,0,0.08);
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+  .cart-title { font-family: 'EB Garamond', serif; font-size: 28px; color: var(--primary); }
+  .cart-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted); }
+  .cart-items { flex: 1; overflow-y: auto; }
+  .cart-empty { text-align: center; padding: 60px 0; color: var(--text-muted); font-family: 'EB Garamond', serif; font-size: 18px; font-style: italic; }
+  .cart-item { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--outline); }
+  .cart-item-img { width: 80px; height: 100px; object-fit: cover; background: var(--surface-low); flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-family: 'EB Garamond', serif; font-size: 16px; color: var(--primary); margin-bottom: 4px; }
+  .cart-item-price { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+  .cart-item-qty { display: flex; align-items: center; gap: 12px; }
+  .qty-btn { background: none; border: 1px solid var(--outline); width: 24px; height: 24px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--primary); }
+  .qty-num { font-size: 13px; min-width: 20px; text-align: center; }
+  .cart-remove { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 18px; align-self: flex-start; }
+  .cart-footer { border-top: 1px solid var(--outline); padding-top: 32px; }
+  .cart-total { display: flex; justify-content: space-between; margin-bottom: 24px; }
+  .cart-total-label { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+  .cart-total-price { font-family: 'EB Garamond', serif; font-size: 22px; color: var(--primary); }
+  .checkout-btn {
+    display: block; width: 100%;
+    background: var(--primary); color: white;
+    border: none; padding: 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; text-align: center; text-decoration: none;
+    transition: background 0.3s;
+  }
+  .checkout-btn:hover { background: #4a4c49; }
+  .checkout-wa { margin-top: 12px; font-size: 11px; color: var(--text-muted); text-align: center; letter-spacing: 0.05em; }
+
+  /* PRODUCT MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 400; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center; padding: 40px;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .product-modal {
+    background: white; max-width: 900px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; max-height: 90vh;
+    transform: scale(0.96); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    overflow: hidden;
+  }
+  .modal-overlay.open .product-modal { transform: scale(1); }
+  .modal-img { width: 100%; height: 100%; object-fit: cover; min-height: 400px; }
+  .modal-content { padding: 48px 40px; display: flex; flex-direction: column; overflow-y: auto; }
+  .modal-close { align-self: flex-end; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted); margin-bottom: 24px; }
+  .modal-name { font-family: 'EB Garamond', serif; font-size: 32px; color: var(--primary); margin-bottom: 8px; }
+  .modal-cat { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 24px; }
+  .modal-price { font-family: 'EB Garamond', serif; font-size: 26px; color: var(--primary); margin-bottom: 24px; }
+  .modal-desc { font-size: 15px; line-height: 1.7; color: var(--text-muted); margin-bottom: 32px; flex: 1; }
+  .modal-sizes { margin-bottom: 24px; }
+  .modal-sizes-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+  .sizes-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .size-btn {
+    width: 44px; height: 44px; border: 1px solid var(--outline);
+    background: none; font-size: 12px; cursor: pointer;
+    color: var(--primary); transition: all 0.2s;
+  }
+  .size-btn:hover, .size-btn.selected { background: var(--primary); color: white; border-color: var(--primary); }
+  .modal-add-btn {
+    background: var(--primary); color: white; border: none;
+    padding: 18px; width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s; margin-top: auto;
+  }
+  .modal-add-btn:hover { background: #4a4c49; }
+
+  /* NOTIFICATION */
+  .notification {
+    position: fixed; top: 100px; right: 32px; z-index: 500;
+    background: var(--primary); color: white;
+    padding: 16px 24px;
+    font-size: 12px; letter-spacing: 0.1em;
+    transform: translateX(200%); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .notification.show { transform: translateX(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    #top-nav { padding: 20px 24px; }
+    #top-nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .section { padding: 80px 24px; }
+    .section-sm { padding: 60px 24px; }
+    .philosophy-grid { grid-template-columns: 1fr; gap: 32px; }
+    .cta-grid { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; }
+    .footer-links { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    footer { padding: 60px 24px 32px; }
+    .product-modal { grid-template-columns: 1fr; }
+    .modal-img { min-height: 300px; max-height: 300px; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .collections-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .whatsapp-btn { bottom: 24px; right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="top-nav">
+  <div style="display:flex;align-items:center;gap:40px">
+    <a href="#" style="display:flex;align-items:center">
+      <span style="font-family:'EB Garamond',serif;font-size:22px;letter-spacing:0.1em;color:var(--primary);font-weight:500">ASHLY FASHION</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#collections" class="nav-link active">COLECCIONES</a>
+      <a href="#editorial" class="nav-link">EDITORIAL</a>
+      <a href="#philosophy" class="nav-link">NOSOTROS</a>
+      <a href="#newsletter" class="nav-link">CONTACTO</a>
+    </nav>
+  </div>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛍
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" id="hero-img"
+    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXFchK8Nchc37foRc0SxLbX16s59Xn2KjRg6pn3LfOMosUJvbekOxIl8JPPCNvk-qlrteT4Ennr4IxOMHVXkxFwUkdKneLlBopR5w-ih336rmV85zSGjRpZDk4R0-bjnnKt_IObq6iU8p5ltQDlSg9TvVLEUf-TZqSF42OAPb3KPLLoAI_cAY-a56JMMFQTMsCD2d-epHQNuBLw1i2jiP0BwRj2YLOMJQiS2hbvMeesUK9yXnYMCcVP6bxrXmNflAQlZG4wEtXG64z"
+    alt="Elegancia en cada detalle">
+  <div class="hero-overlay"></div>
+  <div class="hero-content reveal">
+    <span class="hero-eyebrow">ASHLY FASHION</span>
+    <h1 class="hero-title">Elegancia<br>en cada detalle</h1>
+    <p class="hero-sub">Colección Otoño–Invierno 2024</p>
+    <a href="#collections" class="btn-outline">DESCUBRIR AHORA</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-line"></div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section philosophy reveal" id="philosophy">
+  <div style="max-width:960px;margin:0 auto;text-align:center">
+    <span class="section-label">NUESTRA FILOSOFÍA</span>
+    <h2 class="section-title">Quiet Luxury &amp; Timeless Craftsmanship</h2>
+    <div class="philosophy-grid" style="text-align:left">
+      <p class="philosophy-text">En Ashly Fashion, creemos que la verdadera elegancia no grita. Nuestra visión se basa en el minimalismo sofisticado, donde cada costura y cada tejido cuentan una historia de excelencia y respeto por el diseño atemporal.</p>
+      <p class="philosophy-text">Seleccionamos cuidadosamente materiales naturales en tonalidades crema y tierra para crear piezas que trascienden las temporadas, permitiendo que la mujer moderna exprese su identidad con una sutileza poderosa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="section" id="collections" style="background:var(--surface)">
+  <div class="collections-header reveal">
+    <div>
+      <span class="section-label">EXPLORAR</span>
+      <h2 class="section-title">Colecciones Actuales</h2>
+    </div>
+    <span class="link-underline" onclick="loadMore()">VER TODAS</span>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+    <!-- Products are rendered by JS -->
+  </div>
+
+  <div class="load-more-wrap reveal">
+    <button class="btn-outline" id="load-more-btn" onclick="loadMore()">CARGAR MÁS PIEZAS</button>
+  </div>
+</section>
+
+<!-- EDITORIAL CTA -->
+<section class="section cta-section" id="editorial">
+  <div class="cta-grid">
+    <div class="reveal">
+      <img class="cta-img"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEaFQNfWQI2Z1Li1BojhhAZ0Jhb3srqxZj2sLf3y8pDeLPo674YN-HMGsLdK3w4Uqp1x1uddOr65O7gNt3OZI4RE2S7vJ-9inDjmPviiNIaC7vFoT8nDNaK-8cqeQzw9d9R4dgJFQLhssa88YLc6b0YncDy4dJTbaoh8gFUxHvkv27CJZ8G7EmW6B-23ndBcw6NOOIiSEzwQLNhTGmc0napraqc-bpmxF31T15gujdmdWUYuW5Cr4flxgAi6DEIMQH9seZIZ7M6tTE"
+        alt="Editorial">
+    </div>
+    <div class="reveal" id="newsletter">
+      <h3 class="cta-title">Únete a nuestra mirada</h3>
+      <p class="cta-text">Suscríbete para recibir acceso exclusivo a nuevas colecciones, editoriales mensuales y eventos privados en nuestras boutiques.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input class="newsletter-input" type="email" placeholder="TU CORREO ELECTRÓNICO" required>
+        <button class="btn-outline" type="submit" style="align-self:flex-start">REGISTRARSE</button>
+        <p class="newsletter-success" id="nl-success">✓ ¡Bienvenida a Ashly Fashion!</p>
+      </form>
+      <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--outline)">
+        <p style="font-size:12px;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:16px;text-transform:uppercase">¿Preguntas? Escríbenos</p>
+        <a href="https://wa.me/573113490661?text=Hola%20Ashly%20Fashion!%20Me%20gustaría%20conocer%20más%20sobre%20sus%20colecciones%20🌿"
+           target="_blank"
+           style="display:inline-flex;align-items:center;gap:10px;background:#25d366;color:white;padding:14px 24px;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;transition:background 0.3s;"
+           onmouseover="this.style.background='#1da851'" onmouseout="this.style.background='#25d366'">
+          <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          CHATEAR CON NOSOTROS
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">ASHLY FASHION</div>
+      <p style="font-size:13px;color:var(--text-muted);max-width:240px;line-height:1.6;margin-bottom:24px;">Elegancia atemporal para la mujer contemporánea.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/573113490661" target="_blank" class="social-link" title="WhatsApp">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+        <a href="#" class="social-link" title="Instagram">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#" class="social-link" title="Facebook">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <p class="footer-col-title">TIENDA</p>
+        <a href="#collections" class="footer-link">NOVEDADES</a>
+        <a href="#collections" class="footer-link">ESSENTIALS</a>
+        <a href="#collections" class="footer-link">ACCESORIOS</a>
+        <a href="#collections" class="footer-link">SALE</a>
+      </div>
+      <div>
+        <p class="footer-col-title">INFORMACIÓN</p>
+        <a href="#" class="footer-link">ENVÍOS Y DEVOLUCIONES</a>
+        <a href="#" class="footer-link">NUESTRAS TIENDAS</a>
+        <a href="https://wa.me/573113490661" target="_blank" class="footer-link">CONTACTO</a>
+        <a href="#" class="footer-link">GUÍA DE TALLAS</a>
+      </div>
+      <div>
+        <p class="footer-col-title">LEGAL</p>
+        <a href="#" class="footer-link">POLÍTICA DE PRIVACIDAD</a>
+        <a href="#" class="footer-link">TÉRMINOS DE SERVICIO</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 ASHLY FASHION. TODOS LOS DERECHOS RESERVADOS.</p>
+    <p class="footer-copy">MEDELLÍN, COLOMBIA</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="whatsapp-btn"
+   href="https://wa.me/573113490661?text=Hola%20Ashly%20Fashion!%20Me%20gustaría%20conocer%20más%20sobre%20sus%20colecciones%20🌿"
+   target="_blank" rel="noopener" title="WhatsApp">
+  <span class="wa-tooltip">¡Escríbenos!</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2 class="cart-title">Tu selección</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p class="cart-empty">Tu bolsa está vacía</p>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">$0</span>
+    </div>
+    <a id="checkout-wa-btn" href="#" target="_blank" class="checkout-btn">SOLICITAR POR WHATSAPP</a>
+    <p class="checkout-wa">Te contactaremos para confirmar tu pedido vía WhatsApp</p>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="product-modal" id="product-modal">
+    <img id="modal-img" src="" alt="" class="modal-img">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <p class="modal-cat" id="modal-cat"></p>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <p class="modal-price" id="modal-price"></p>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-sizes">
+        <p class="modal-sizes-label">TALLA</p>
+        <div class="sizes-row" id="sizes-row"></div>
+      </div>
+      <button class="modal-add-btn" onclick="addFromModal()">AGREGAR AL CARRITO</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification"></div>
+
+<script>
+// ─── PRODUCT DATA ────────────────────────────────────────────────────────────
+// Para agregar prendas: copia un objeto y edita name, price, category, desc, badge, img
+const ALL_PRODUCTS = [
+  {
+    id: 1,
+    name: 'Vestido Crema Sedoso',
+    category: 'VESTIDOS',
+    price: 280000,
+    badge: 'NUEVO',
+    desc: 'Vestido largo en seda natural. Caída fluida, cuello cruzado y abertura lateral sutil. Perfecto para ocasiones especiales.',
+    sizes: ['XS','S','M','L','XL'],
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB9xK64ho908-Cbsz9fFMzaKYAhawXKV1KD_QN8f7t_-XChcfM65v-xB-QSfwlJJMvXngMdlDn0zqXTc69EKEE_9VxTWgbMiDBisgwotWk3AfT0849kzxyE0oGkIbJbkcJp93IzeK6K_obsMl-UewNKVSGbd2cKvxkRJkCMU8kqKvEmwID6dsL3HNIh3t7ivEi0Ui3Gg6uis9AuTfvBfBR3SFrKjXebUMxbylU6DvViu7Y-ldECR3Zi7_7jwC-bV-T03j-BwUDvefS8'
+  },
+  {
+    id: 2,
+    name: 'Blazer Lino Eggshell',
+    category: 'BLAZERS',
+    price: 195000,
+    badge: null,
+    desc: 'Blazer oversize estructurado en lino 100%. Solapas amplias, dos bolsillos frontales y forro interior de algodón.',
+    sizes: ['S','M','L'],
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDiLyNfCkVNIqTuRNdTyXLDTAYUZ4x96xZvCgPF47Z9vEnzBObzIJAw4QjNE5Zf0tBdy_CRVE4d0gpO1hsoSI6q1RnPz9yAAIRX6UsprdbINLT8SIM-mQL5lKg3fJG9nItMVJJzphbrPdMfPvAmGXSjzkWX7wCzUKKilUg1vovJSiluDpsve2fu1ClJKWIVMBlNAbhBaKunpJOhLCxPS_DygQxqM-fzBjTudOcWYziIo2481umaKcFz9TkzWReKVHyVoirZ-tlSDeaD'
+  },
+  {
+    id: 3,
+    name: 'Abrigo Cachemira Beige',
+    category: 'ABRIGOS',
+    price: 420000,
+    badge: 'EXCLUSIVO',
+    desc: 'Abrigo largo en mezcla de cachemira y lana merino. Diseño minimalista con botones de nácar. Cálido y atemporal.',
+    sizes: ['XS','S','M','L'],
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCKq-8IqYhT5M7oxmBnRkDhHZxBnldWfFo5k_83l7nfJhWV0FCC5KTL10eqTDWn3XfL-6hX3HYzpDcTyg5ElUoXJTYki_E4Qrazei1L_Mta51em2l4lhYAKHRLMu4I1WY4jLWyizwAz2_NXWuSc3XU9c7w5SMZtOGsJWf7VjhABTIKbGcaPaaB_k9XZLJqk2pefE1vfMKSyGMsYOZuH26sfg-No3BwUW9YwmQKlp9SOpFjd_d1StocJ1o5nHbFLSAOvDN8hnIRlWBue'
+  },
+  {
+    id: 4,
+    name: 'Conjunto Pantalón + Blusa',
+    category: 'CONJUNTOS',
+    price: 340000,
+    badge: 'BESTSELLER',
+    desc: 'Conjunto de dos piezas en viscosa italiana. Pantalón palazzo y blusa de manga larga con detalle en escote. Color marfil.',
+    sizes: ['XS','S','M','L','XL'],
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDEaFQNfWQI2Z1Li1BojhhAZ0Jhb3srqxZj2sLf3y8pDeLPo674YN-HMGsLdK3w4Uqp1x1uddOr65O7gNt3OZI4RE2S7vJ-9inDjmPviiNIaC7vFoT8nDNaK-8cqeQzw9d9R4dgJFQLhssa88YLc6b0YncDy4dJTbaoh8gFUxHvkv27CJZ8G7EmW6B-23ndBcw6NOOIiSEzwQLNhTGmc0napraqc-bpmxF31T15gujdmdWUYuW5Cr4flxgAi6DEIMQH9seZIZ7M6tTE'
+  },
+  {
+    id: 5,
+    name: 'Falda Plisada Midi',
+    category: 'FALDAS',
+    price: 145000,
+    badge: null,
+    desc: 'Falda midi plisada en georgette. Cintura elástica invisible y vuelo elegante. Combina con cualquier prenda del armario.',
+    sizes: ['XS','S','M','L'],
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCXFchK8Nchc37foRc0SxLbX16s59Xn2KjRg6pn3LfOMosUJvbekOxIl8JPPCNvk-qlrteT4Ennr4IxOMHVXkxFwUkdKneLlBopR5w-ih336rmV85zSGjRpZDk4R0-bjnnKt_IObq6iU8p5ltQDlSg9TvVLEUf-TZqSF42OAPb3KPLLoAI_cAY-a56JMMFQTMsCD2d-epHQNuBLw1i2jiP0BwRj2YLOMJQiS2hbvMeesUK9yXnYMCcVP6bxrXmNflAQlZG4wEtXG64z'
+  },
+  {
+    id: 6,
+    name: 'Camisa Oversized Arena',
+    category: 'CAMISAS',
+    price: 120000,
+    badge: null,
+    desc: 'Camisa de algodón orgánico en tono arena. Corte oversized con botones de madera. Uso casual o formal según el styling.',
+    sizes: ['XS','S','M','L','XL','XXL'],
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB9xK64ho908-Cbsz9fFMzaKYAhawXKV1KD_QN8f7t_-XChcfM65v-xB-QSfwlJJMvXngMdlDn0zqXTc69EKEE_9VxTWgbMiDBisgwotWk3AfT0849kzxyE0oGkIbJbkcJp93IzeK6K_obsMl-UewNKVSGbd2cKvxkRJkCMU8kqKvEmwID6dsL3HNIh3t7ivEi0Ui3Gg6uis9AuTfvBfBR3SFrKjXebUMxbylU6DvViu7Y-ldECR3Zi7_7jwC-bV-T03j-BwUDvefS8'
+  },
+  // ─── AGREGA MÁS PRODUCTOS AQUÍ ───────────────────────────────────────────
+  // {
+  //   id: 7,
+  //   name: 'Nombre de la prenda',
+  //   category: 'CATEGORÍA',
+  //   price: 150000,
+  //   badge: 'NUEVO',      // o null si no quieres badge
+  //   desc: 'Descripción de la prenda...',
+  //   sizes: ['S','M','L'],
+  //   img: 'URL_DE_LA_IMAGEN'
+  // },
+];
+
+const BATCH = 6;
+let shown = 0;
+let cart = [];
+let currentProduct = null;
+let selectedSize = null;
+
+function formatPrice(n) {
+  return '$' + n.toLocaleString('es-CO');
+}
+
+// ─── RENDER PRODUCTS ─────────────────────────────────────────────────────────
+function renderProducts(start, end) {
+  const grid = document.getElementById('products-grid');
+  const slice = ALL_PRODUCTS.slice(start, end);
+  slice.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'product-card reveal';
+    card.style.transitionDelay = (i * 80) + 'ms';
+    card.innerHTML = `
+      <div class="product-img-wrap" onclick="openModal(${p.id})">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h4 class="product-name">${p.name}</h4>
+        <p class="product-cat">${p.category}</p>
+        <div class="product-footer">
+          <span class="product-price">${formatPrice(p.price)}</span>
+          <button class="add-btn" onclick="quickAdd(${p.id})">+ AGREGAR</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+    // trigger reveal after a tick
+    setTimeout(() => reveal(), 50);
+  });
+  shown = end;
+  const btn = document.getElementById('load-more-btn');
+  if (shown >= ALL_PRODUCTS.length) btn.style.display = 'none';
+  else btn.style.display = 'inline-block';
+}
+
+function loadMore() {
+  renderProducts(shown, Math.min(shown + BATCH, ALL_PRODUCTS.length));
+}
+
+// ─── MODAL ───────────────────────────────────────────────────────────────────
+function openModal(id) {
+  currentProduct = ALL_PRODUCTS.find(p => p.id === id);
+  selectedSize = null;
+  if (!currentProduct) return;
+  document.getElementById('modal-img').src = currentProduct.img;
+  document.getElementById('modal-img').alt = currentProduct.name;
+  document.getElementById('modal-cat').textContent = currentProduct.category;
+  document.getElementById('modal-name').textContent = currentProduct.name;
+  document.getElementById('modal-price').textContent = formatPrice(currentProduct.price);
+  document.getElementById('modal-desc').textContent = currentProduct.desc;
+  const sizesRow = document.getElementById('sizes-row');
+  sizesRow.innerHTML = '';
+  currentProduct.sizes.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'size-btn';
+    btn.textContent = s;
+    btn.onclick = () => {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSize = s;
+    };
+    sizesRow.appendChild(btn);
+  });
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function addFromModal() {
+  if (!currentProduct) return;
+  if (currentProduct.sizes.length > 0 && !selectedSize) {
+    showNotification('Por favor selecciona una talla');
+    return;
+  }
+  addToCart(currentProduct, selectedSize);
+  closeModalBtn();
+}
+
+// ─── QUICK ADD ───────────────────────────────────────────────────────────────
+function quickAdd(id) {
+  const p = ALL_PRODUCTS.find(p => p.id === id);
+  if (!p) return;
+  openModal(id); // open modal to select size
+}
+
+// ─── CART ─────────────────────────────────────────────────────────────────────
+function addToCart(product, size) {
+  const key = product.id + '-' + (size || '');
+  const existing = cart.find(i => i.key === key);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ key, product, size, qty: 1 });
+  }
+  updateCart();
+  showNotification('✓ Agregado a tu selección');
+}
+
+function updateCart() {
+  const total = cart.reduce((s, i) => s + i.product.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+
+  // count badge
+  const badge = document.getElementById('cart-count');
+  if (count > 0) { badge.textContent = count; badge.classList.add('show'); }
+  else badge.classList.remove('show');
+
+  // items
+  const el = document.getElementById('cart-items');
+  const footer = document.getElementById('cart-footer');
+
+  if (cart.length === 0) {
+    el.innerHTML = '<p class="cart-empty">Tu bolsa está vacía</p>';
+    footer.style.display = 'none';
+    return;
+  }
+
+  el.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${i.product.img}" alt="${i.product.name}">
+      <div class="cart-item-info">
+        <p class="cart-item-name">${i.product.name}</p>
+        <p class="cart-item-price">${i.size ? 'Talla: ' + i.size + ' · ' : ''}${formatPrice(i.product.price)}</p>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty('${i.key}',-1)">−</button>
+          <span class="qty-num">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${i.key}',1)">+</button>
+        </div>
+      </div>
+      <button class="cart-remove" onclick="removeItem('${i.key}')">✕</button>
+    </div>`).join('');
+
+  document.getElementById('cart-total').textContent = formatPrice(total);
+  footer.style.display = 'block';
+
+  // WhatsApp checkout message
+  const msg = cart.map(i => `• ${i.product.name}${i.size ? ' (Talla ' + i.size + ')' : ''} x${i.qty} - ${formatPrice(i.product.price * i.qty)}`).join('\n');
+  const waText = `Hola Ashly Fashion! 🌿\nMe gustaría realizar el siguiente pedido:\n\n${msg}\n\nTotal: ${formatPrice(total)}\n\n¿Podrían confirmar disponibilidad?`;
+  document.getElementById('checkout-wa-btn').href = `https://wa.me/573113490661?text=${encodeURIComponent(waText)}`;
+}
+
+function changeQty(key, delta) {
+  const item = cart.find(i => i.key === key);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+  updateCart();
+}
+
+function removeItem(key) {
+  cart = cart.filter(i => i.key !== key);
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById('cart-sidebar').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('cart-sidebar').classList.contains('open') ? 'hidden' : '';
+}
+
+// ─── NOTIFICATION ────────────────────────────────────────────────────────────
+let notifTimer;
+function showNotification(msg) {
+  const el = document.getElementById('notification');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// ─── SCROLL EFFECTS ──────────────────────────────────────────────────────────
+function reveal() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 120) {
+      el.classList.add('active');
+    }
+  });
+}
+
+const nav = document.getElementById('top-nav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const y = window.pageYOffset;
+  if (y > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  if (y > lastScroll && y > 400) nav.style.transform = 'translateY(-100%)';
+  else nav.style.transform = 'translateY(0)';
+  lastScroll = y;
+
+  // Parallax hero
+  const img = document.getElementById('hero-img');
+  if (img) img.style.transform = `translateY(${y * 0.25}px) scale(1.1)`;
+
+  reveal();
+});
+
+// ─── NEWSLETTER ──────────────────────────────────────────────────────────────
+function handleNewsletter(e) {
+  e.preventDefault();
+  document.getElementById('nl-success').style.display = 'block';
+  e.target.querySelector('input').value = '';
+  e.target.querySelector('button').style.display = 'none';
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  renderProducts(0, BATCH);
+  reveal();
+});
+</script>
+
+</body>
+</html>
